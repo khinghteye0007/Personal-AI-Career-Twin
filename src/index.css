@@ -1,0 +1,825 @@
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Theme Colors */
+  --bg-primary: #07090e;
+  --bg-secondary: #0d111c;
+  --bg-tertiary: #131929;
+  --bg-card: rgba(17, 24, 39, 0.72);
+  --bg-card-hover: rgba(26, 36, 58, 0.85);
+  --bg-glass: rgba(13, 17, 28, 0.75);
+
+  /* Border & Accent */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-focus: rgba(99, 102, 241, 0.5);
+
+  /* Primary Brand Gradients */
+  --primary-500: #6366f1;
+  --primary-600: #4f46e5;
+  --cyan-400: #22d3ee;
+  --cyan-500: #06b6d4;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --amber-400: #fbbf24;
+  --rose-400: #fb7185;
+  --purple-500: #a855f7;
+
+  /* Typography Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-dim: #475569;
+
+  /* Glow and Shadow */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.8), 0 0 25px 2px rgba(99, 102, 241, 0.12);
+  --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.35);
+  --shadow-cyan-glow: 0 0 25px rgba(6, 182, 212, 0.3);
+
+  /* Layout Constants */
+  --sidebar-width: 270px;
+  --navbar-height: 70px;
+
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: 
+    radial-gradient(ellipse at 15% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(13, 17, 28, 0.5) 0%, transparent 100%),
+    var(--bg-primary);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Glassmorphism & Panel Utilities */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-medium);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+.glass-input,
+.input-field {
+  width: 100%;
+  background: rgba(13, 17, 28, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.glass-input:focus,
+.input-field:focus {
+  border-color: var(--primary-500);
+  background: rgba(17, 24, 39, 0.9);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.glass-input::placeholder,
+.input-field::placeholder {
+  color: var(--text-dim);
+}
+
+/* Button Utilities */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #7579ff 0%, var(--primary-500) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+/* Typography Helpers */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 20%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fde047 0%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Badges & Indicators */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-indigo {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.badge-cyan {
+  background: rgba(6, 182, 212, 0.15);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.badge-emerald {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Glowing Pulsing Status Dot */
+.status-pip {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--emerald-400);
+}
+
+.status-pip::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--emerald-400);
+  opacity: 0.4;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Layout Core Grid */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.content-viewport {
+  flex: 1;
+  padding: 1.75rem 2rem 3rem 2rem;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Modal Overlay */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(3, 7, 18, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 1024px) {
+  .content-viewport {
+    padding: 1.25rem 1rem 2.5rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 100%;
+  }
+  
+  .app-container {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   ATS CLASSIC DOCUMENT & RESUME PRINT STYLING
+   ========================================================================== */
+
+.ats-resume-container {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 8px;
+  max-width: 820px;
+  margin: 0 auto;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding: 2.75rem 2.5rem;
+  box-sizing: border-box;
+}
+
+.ats-resume-header {
+  text-align: center;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.ats-resume-name {
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.ats-resume-headline {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0.35rem 0 0.35rem 0;
+  line-height: 1.3;
+}
+
+.ats-contact-line {
+  font-size: 0.82rem;
+  color: #374151;
+  margin: 0.2rem 0 0 0;
+  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.ats-contact-line a {
+  color: #1f2937;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ats-section {
+  margin-bottom: 1.1rem;
+}
+
+.ats-section-heading {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1.5px solid #111827;
+  padding-bottom: 2px;
+  margin: 0 0 0.45rem 0;
+}
+
+.ats-paragraph {
+  font-size: 0.83rem;
+  color: #1f2937;
+  line-height: 1.5;
+  margin: 0;
+  text-align: justify;
+}
+
+.ats-skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: #1f2937;
+  line-height: 1.45;
+}
+
+.ats-skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.ats-skill-label {
+  font-weight: 700;
+  color: #111827;
+  min-width: 175px;
+}
+
+.ats-project-entry {
+  margin-bottom: 0.75rem;
+}
+
+.ats-project-entry:last-child {
+  margin-bottom: 0;
+}
+
+.ats-project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.2rem;
+}
+
+.ats-project-title {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ats-project-tech {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #374151;
+  font-style: italic;
+}
+
+.ats-project-link {
+  font-size: 0.76rem;
+  color: #2563eb;
+  text-decoration: underline;
+  margin-left: 0.5rem;
+}
+
+.ats-bullet-list {
+  padding-left: 1.15rem;
+  margin: 0.2rem 0 0 0;
+  font-size: 0.81rem;
+  color: #1f2937;
+  line-height: 1.45;
+}
+
+.ats-bullet-list li {
+  margin-bottom: 0.2rem;
+}
+
+.ats-bullet-list li:last-child {
+  margin-bottom: 0;
+}
+
+.ats-education-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ats-education-degree {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ats-education-institution {
+  font-size: 0.81rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+.ats-education-meta {
+  text-align: right;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ats-education-period {
+  font-weight: 400;
+  color: #4b5563;
+}
+
+.ats-education-coursework {
+  font-size: 0.78rem;
+  color: #4b5563;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
+/* Hide print-only elements on screen */
+.print-only {
+  display: none !important;
+}
+
+/* ==========================================================================
+   PRINT / PDF MEDIA QUERIES (Pure ATS Document Output)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #root,
+  .app-container,
+  .main-content-area,
+  main {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Completely hide all application UI, sidebar, navbar, headers, buttons, tabs, modal */
+  .no-print,
+  .app-container > aside,
+  .main-content-area > nav,
+  .modal-backdrop,
+  .resume-screen-controls,
+  .keyword-scanner-panel,
+  .resume-action-bar,
+  .screen-only-view,
+  button,
+  .badge {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Show the dedicated printable ATS resume */
+  .print-only {
+    display: block !important;
+  }
+
+  .ats-resume-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .ats-resume-header {
+    border-bottom: 1.5pt solid #000000 !important;
+    padding-bottom: 4pt !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .ats-resume-name {
+    font-size: 16pt !important;
+    font-weight: 800 !important;
+    color: #000000 !important;
+  }
+
+  .ats-resume-headline {
+    font-size: 10pt !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+    margin: 2pt 0 !important;
+  }
+
+  .ats-contact-line {
+    font-size: 8.5pt !important;
+    color: #111827 !important;
+  }
+
+  .ats-contact-line a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  .ats-section {
+    margin-bottom: 7pt !important;
+  }
+
+  .ats-section-heading {
+    font-size: 9.5pt !important;
+    font-weight: 800 !important;
+    color: #000000 !important;
+    border-bottom: 1pt solid #000000 !important;
+    padding-bottom: 1.5pt !important;
+    margin-bottom: 3.5pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid-page !important;
+  }
+
+  .ats-paragraph {
+    font-size: 8.8pt !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+  }
+
+  .ats-skills-grid {
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    gap: 2pt !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .ats-skill-label {
+    font-size: 8.5pt !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    min-width: 155px !important;
+  }
+
+  .ats-project-entry {
+    margin-bottom: 5pt !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .ats-project-title {
+    font-size: 9pt !important;
+    color: #000000 !important;
+  }
+
+  .ats-project-tech {
+    font-size: 8.2pt !important;
+    color: #222222 !important;
+  }
+
+  .ats-project-link {
+    font-size: 8pt !important;
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+
+  .ats-bullet-list {
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    padding-left: 12pt !important;
+    margin-top: 2pt !important;
+  }
+
+  .ats-bullet-list li {
+    margin-bottom: 1.5pt !important;
+  }
+
+  .ats-education-header {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .ats-education-degree {
+    font-size: 9pt !important;
+    color: #000000 !important;
+  }
+
+  .ats-education-institution {
+    font-size: 8.5pt !important;
+    color: #222222 !important;
+  }
+
+  .ats-education-meta {
+    font-size: 8.5pt !important;
+    color: #000000 !important;
+  }
+
+  .ats-education-coursework {
+    font-size: 8.2pt !important;
+    color: #333333 !important;
+  }
+}
